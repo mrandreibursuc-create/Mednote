@@ -1,0 +1,10 @@
+{
+  "name": "MedNote Studio",
+  "short_name": "MedNote",
+  "description": "Local-first clinical dictation and structured note application.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#eef2f5",
+  "theme_color": "#16202a",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}

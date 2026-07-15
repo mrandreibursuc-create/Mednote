@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#16202a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>MedNote Studio</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="header">
+  <div><h1>MedNote Studio</h1><p>Clinical dictation and structured notes</p></div>
+  <button id="settingsBtn" class="secondary">Settings</button>
+</header>
+<main>
+  <section class="card controls">
+    <label>Note profile<select id="noteType">
+      <option value="general">General consultation</option>
+      <option value="spasticity">Spasticity / botulinum toxin</option>
+      <option value="enmg">ENMG</option>
+      <option value="msk">MSK ultrasound procedure</option>
+      <option value="neuromuscular">Neuromuscular consultation</option>
+    </select></label>
+    <label>Dictation language<select id="dictationLanguage"><option value="fr-FR">Français</option><option value="en-US">English</option></select></label>
+    <label>Output language<select id="outputLanguage"><option value="fr">Français</option><option value="en">English</option><option value="both">French + English</option></select></label>
+    <label>Organization<select id="rewriteLevel"><option value="minimal">Minimal cleanup</option><option value="structured" selected>Structured</option><option value="polished">Polished</option><option value="detailed">Detailed</option></select></label>
+  </section>
+
+  <section class="card">
+    <div class="heading"><div><h2>Dictation</h2><p id="speechStatus">Ready.</p></div><div class="buttons"><button id="startBtn">Start dictation</button><button id="stopBtn" class="danger" disabled>Stop</button><button id="clearBtn" class="secondary">Clear</button></div></div>
+    <textarea id="transcript" rows="12" placeholder="Dictate or paste a rough clinical note here."></textarea>
+    <audio id="audioPlayback" controls hidden></audio>
+    <div class="buttons lower"><button id="organizeBtn">Organize note</button><button id="saveDraftBtn" class="secondary">Save draft locally</button></div>
+  </section>
+
+  <section class="card">
+    <div class="heading"><div><h2>Structured note</h2><p id="engineStatus">Local organizer is active.</p></div><div class="buttons"><button id="copyBtn" class="secondary">Copy</button><button id="downloadBtn" class="secondary">Download .txt</button></div></div>
+    <textarea id="output" rows="20" placeholder="The organized note will appear here."></textarea>
+    <div id="warnings" class="warnings" hidden></div>
+  </section>
+
+  <section class="card">
+    <div class="heading"><div><h2>Templates</h2><p>Add your existing note structures later.</p></div><button id="newTemplateBtn" class="secondary">New template</button></div>
+    <div id="templateList" class="template-list"></div>
+  </section>
+</main>
+
+<dialog id="settingsDialog"><form method="dialog" class="dialog">
+  <h2>AI organization</h2>
+  <p>The app works locally without AI. For ChatGPT-like rewriting, configure an OpenAI-compatible endpoint. Do not use identifiable patient information until your security setup has been reviewed.</p>
+  <label>Endpoint<input id="aiEndpoint" placeholder="http://localhost:11434/v1/chat/completions"></label>
+  <label>Model<input id="aiModel" placeholder="Model name"></label>
+  <label>API key (optional)<input id="aiKey" type="password" autocomplete="off"></label>
+  <label class="check"><input id="useAI" type="checkbox">Use configured endpoint</label>
+  <div class="buttons"><button value="cancel" class="secondary">Cancel</button><button id="saveSettingsBtn" value="default">Save</button></div>
+</form></dialog>
+
+<dialog id="templateDialog"><form method="dialog" class="dialog">
+  <h2>Template</h2><input id="templateId" type="hidden">
+  <label>Name<input id="templateName" required></label>
+  <label>Profile<select id="templateType"><option value="general">General</option><option value="spasticity">Spasticity</option><option value="enmg">ENMG</option><option value="msk">MSK procedure</option><option value="neuromuscular">Neuromuscular</option></select></label>
+  <label>Sections, one per line<textarea id="templateSections" rows="10"></textarea></label>
+  <div class="buttons"><button value="cancel" class="secondary">Cancel</button><button id="saveTemplateBtn" value="default">Save template</button></div>
+</form></dialog>
+<script src="app.js"></script>
+</body>
+</html>
